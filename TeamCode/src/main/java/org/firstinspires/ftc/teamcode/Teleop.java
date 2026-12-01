@@ -20,7 +20,7 @@ public class Teleop extends LinearOpMode {
     Robot robot = new Robot();
     int robotCycle = 0;
 
-    final double LAUNCHER_TARGET_VELOCITY = 4500;
+    final double LAUNCHER_TARGET_VELOCITY = 1800;
     final double FEEDER_TARGET_VELOCITY = 5000;
     final double FEEDER_MIN_VELOCITY = 750;
     final double LAUNCHER_REVERSE = -1000;
@@ -101,10 +101,10 @@ public class Teleop extends LinearOpMode {
 
             }
 
-            robot.frontLeft.setPower(FrontLeftVal * 0.6);
-            robot.frontRight.setPower(FrontRightVal * 0.6);
-            robot.backLeft.setPower(BackLeftVal * 0.6);
-            robot.backRight.setPower(BackRightVal * 0.6);
+            robot.frontLeft.setPower(FrontLeftVal * 0.8);
+            robot.frontRight.setPower(FrontRightVal * 0.8);
+            robot.backLeft.setPower(BackLeftVal * 0.8);
+            robot.backRight.setPower(BackRightVal * 0.8);
             robot.intake.setPower(gamepad2.left_stick_y);
          //   robot.launcher.setPower(gamepad2.right_stick_y);
             robot.feeder.setPower(gamepad2.left_stick_y);
@@ -170,10 +170,10 @@ public class Teleop extends LinearOpMode {
     }
     void Reverse(int milliseconds) {
         robot.launcher.setVelocity(LAUNCHER_REVERSE);
-       // robot.feeder.setVelocity(FEEDER_REVERSE);
+        robot.feeder.setVelocity(FEEDER_REVERSE);
         sleep(milliseconds);
         robot.launcher.setVelocity(STOP_SPEED);
-       // robot.feeder.setVelocity(STOP_SPEED);
+        robot.feeder.setVelocity(STOP_SPEED);
     }
 
 }
