@@ -39,45 +39,19 @@ public class basic_auto extends LinearOpMode {
 
         while (opModeIsActive()) {
 
-            straight(0.5, 1500);
+            straight(0.5, 500);
 
-            sleep(500);
-
-            robot.launcher.setVelocity(LAUNCHER_TARGET_VELOCITY);
-
-            sleep(1500);
-
-            robot.feeder.setVelocity(-FEEDER_TARGET_VELOCITY);
-
-            sleep(50);
-
-            robot.feeder.setVelocity(STOP_SPEED);
-
-            sleep(500);
-
-            robot.feeder.setVelocity(-FEEDER_TARGET_VELOCITY);
-
-            sleep(1500);
-
-            robot.launcher.setVelocity(STOP_SPEED);
-
-            sleep(500);
-
-            robot.feeder.setVelocity(STOP_SPEED);
-
-            strafeRight(0.4, 1000);
-
-            sleep(24000);
+            sleep(29500);
 
             stop();
         }
     }
 
     void straight(double power, int milliseconds) {
-        robot.frontLeft.setPower(-power);
-        robot.backLeft.setPower(-power);
-        robot.frontRight.setPower(-power);
-        robot.backRight.setPower(-power);
+        robot.frontLeft.setPower(power);
+        robot.backLeft.setPower(power);
+        robot.frontRight.setPower(power);
+        robot.backRight.setPower(power);
         sleep(milliseconds);
         robot.frontLeft.setPower(0);
         robot.backLeft.setPower(0);
@@ -85,9 +59,9 @@ public class basic_auto extends LinearOpMode {
         robot.backRight.setPower(0);
     }
 
-    void strafeLeft(double power, int milliseconds) {
+    void strafeRight(double power, int milliseconds) {
         robot.frontRight.setPower(-power);
-        robot.frontLeft.setPower(power * 0.5);
+        robot.frontLeft.setPower(power);
         robot.backRight.setPower(power);
         robot.backLeft.setPower(-power);
         sleep(milliseconds);
@@ -97,7 +71,7 @@ public class basic_auto extends LinearOpMode {
         robot.backRight.setPower(0);
     }
 
-    void strafeRight(double power, int milliseconds) {
+    void strafeLeft(double power, int milliseconds) {
         robot.frontRight.setPower(power);
         robot.frontLeft.setPower(-power);
         robot.backRight.setPower(-power);
